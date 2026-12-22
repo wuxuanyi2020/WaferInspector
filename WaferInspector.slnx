@@ -1,5 +1,9 @@
 <Solution>
+  <Project Path="WaferInspector.App/WaferInspector.App.csproj" />
+  <Project Path="WaferInspector.Automation/WaferInspector.Automation.csproj" />
   <Project Path="WaferInspector.ConsoleApp/WaferInspector.ConsoleApp.csproj" />
   <Project Path="WaferInspector.Core/WaferInspector.Core.csproj" />
+  <Project Path="WaferInspector.GrpcService/WaferInspector.GrpcService.csproj" />
+  <Project Path="WaferInspector.Simulator/WaferInspector.Simulator.csproj" />
   <Project Path="WaferInspector.Tests/WaferInspector.Tests.csproj" />
 </Solution>

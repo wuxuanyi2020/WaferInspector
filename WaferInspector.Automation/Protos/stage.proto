@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+option csharp_namespace = "WaferInspector.Grpc";
+
+package wafer.stage;
+
+service StageService {
+  rpc GetStatus (StageCommandRequest) returns (StageReply);
+  rpc Home (StageCommandRequest) returns (StageReply);
+  rpc Move (MoveRequest) returns (StageReply);
+  rpc Stop (StageCommandRequest) returns (StageReply);
+  rpc InjectFault (FaultRequest) returns (StageReply);
+  rpc StreamTelemetry (TelemetryRequest) returns (stream TelemetryReply);
+}
+
+message StageCommandRequest {
+  int64 id = 1;
+  string session_id = 2;
+}
+
+message MoveRequest {
+  int64 id = 1;
+  string session_id = 2;
+  double x = 3;
+  double y = 4;
+  double speed = 5;
+}
+
+message FaultRequest {
+  bool delay = 1;
+}
+
+message StageReply {
+  int64 id = 1;
+  bool homed = 2;
+  double x = 3;
+  double y = 4;
+  string error = 5;
+  double server_elapsed_ms = 6;
+}
+
+message TelemetryRequest {
+  int32 interval_ms = 1;
+}
+
+message TelemetryReply {
+  int64 timestamp_ms = 1;
+  bool homed = 2;
+  double x = 3;
+  double y = 4;
+  string state = 5;
+  int64 completed_commands = 6;
+}

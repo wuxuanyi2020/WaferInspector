@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WaferInspector.Core\WaferInspector.Core.csproj" />
+    <ProjectReference Include="..\WaferInspector.Automation\WaferInspector.Automation.csproj" />
+    <ProjectReference Include="..\WaferInspector.GrpcService\WaferInspector.GrpcService.csproj" />
   </ItemGroup>
 
 </Project>
